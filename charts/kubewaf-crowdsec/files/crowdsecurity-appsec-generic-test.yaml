@@ -5,6 +5,7 @@ metadata:
     crowdsec.kubewaf.io/label: AppSec Generic Test
   labels:
     crowdsec.kubewaf.io/attack: T1190
+    crowdsec.kubewaf.io/attack-t1190: "true"
     crowdsec.kubewaf.io/behavior: http_test
     crowdsec.kubewaf.io/confidence: "0"
     crowdsec.kubewaf.io/service: http

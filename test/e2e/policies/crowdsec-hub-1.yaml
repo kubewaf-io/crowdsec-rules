@@ -14,6 +14,15 @@ spec:
     name: crowdsecurity-experimental-no-user-agent
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
+    name: crowdsecurity-generic-agentic-pentest-markers
+  - group: waf.kubewaf.io
+    kind: CrowdSecCollection
+    name: crowdsecurity-generic-agentic-pentest-user-agent
+  - group: waf.kubewaf.io
+    kind: CrowdSecCollection
+    name: crowdsecurity-generic-ai-assistant-config-probe
+  - group: waf.kubewaf.io
+    kind: CrowdSecCollection
     name: crowdsecurity-generic-wordpress-uploads-listing
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
@@ -152,9 +161,6 @@ spec:
     name: crowdsecurity-vpatch-cve-2022-46169
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
-    name: crowdsecurity-vpatch-cve-2023-0297
-  - group: waf.kubewaf.io
-    kind: CrowdSecCollection
     name: crowdsecurity-vpatch-cve-2023-0600
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
@@ -180,12 +186,6 @@ spec:
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
     name: crowdsecurity-vpatch-cve-2023-24000
-  - group: waf.kubewaf.io
-    kind: CrowdSecCollection
-    name: crowdsecurity-vpatch-cve-2023-28121
-  - group: waf.kubewaf.io
-    kind: CrowdSecCollection
-    name: crowdsecurity-vpatch-cve-2023-3169
 ---
 apiVersion: waf.kubewaf.io/v1alpha1
 kind: WAFPolicy

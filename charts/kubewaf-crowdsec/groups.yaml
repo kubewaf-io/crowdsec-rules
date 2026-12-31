@@ -8,16 +8,16 @@ rulesets:
     count: 120
     part: 1
     parts: 2
-    summary: "Virtual patching, part 1 of 2 (120 collections, crowdsecurity-vpatch-connectwise-auth-bypass to crowdsecurity-vpatch-cve-2024-51977)."
+    summary: "Virtual patching, part 1 of 2 (120 collections, crowdsecurity-vpatch-connectwise-auth-bypass to crowdsecurity-vpatch-cve-2024-52301)."
     selectors:
       - label: vpatch-1
   - name: crowdsec-vpatch-2
     toggle: vpatch
     family: vpatch
-    count: 99
+    count: 98
     part: 2
     parts: 2
-    summary: "Virtual patching, part 2 of 2 (99 collections, crowdsecurity-vpatch-cve-2024-52301 to crowdsecurity-vpatch-wt-2026-0001)."
+    summary: "Virtual patching, part 2 of 2 (98 collections, crowdsecurity-vpatch-cve-2024-57727 to crowdsecurity-vpatch-wt-2026-0001)."
     selectors:
       - label: vpatch-2
   - name: crowdsec-wordpress
@@ -30,8 +30,8 @@ rulesets:
   - name: crowdsec-generic-attacks
     toggle: genericAttacks
     family: generic-attacks
-    count: 119
-    summary: "SQLi, XSS, path traversal, and command or code execution (119 collections, crowdsecurity-vpatch-cve-2002-1131 to crowdsecurity-vpatch-cve-2026-96656)."
+    count: 118
+    summary: "SQLi, XSS, path traversal, and command or code execution (118 collections, crowdsecurity-vpatch-cve-2002-1131 to crowdsecurity-vpatch-cve-2026-96656)."
     selectors:
       - key: crowdsec.kubewaf.io/cwe
         operator: In
@@ -116,7 +116,6 @@ collections:
   crowdsecurity-vpatch-cve-2021-26072:
     - vpatch-1
   crowdsecurity-vpatch-cve-2021-26086:
-    - generic-attacks
     - vpatch-1
   crowdsecurity-vpatch-cve-2021-26294:
     - vpatch-1
@@ -160,8 +159,6 @@ collections:
     - vpatch-1
   crowdsecurity-vpatch-cve-2022-46169:
     - generic-attacks
-    - vpatch-1
-  crowdsecurity-vpatch-cve-2023-0297:
     - vpatch-1
   crowdsecurity-vpatch-cve-2023-0600:
     - vpatch-1
@@ -316,7 +313,7 @@ collections:
   crowdsecurity-vpatch-cve-2024-51977:
     - vpatch-1
   crowdsecurity-vpatch-cve-2024-52301:
-    - vpatch-2
+    - vpatch-1
   crowdsecurity-vpatch-cve-2024-57727:
     - vpatch-2
   crowdsecurity-vpatch-cve-2024-6205:
@@ -455,6 +452,8 @@ collections:
     - vpatch-2
   crowdsecurity-vpatch-cve-2026-1207:
     - vpatch-2
+  crowdsecurity-vpatch-cve-2026-123790:
+    - vpatch-2
   crowdsecurity-vpatch-cve-2026-1281:
     - vpatch-2
   crowdsecurity-vpatch-cve-2026-132825:
@@ -494,8 +493,6 @@ collections:
   crowdsecurity-vpatch-cve-2026-48356:
     - vpatch-2
   crowdsecurity-vpatch-cve-2026-61511:
-    - vpatch-2
-  crowdsecurity-vpatch-cve-2026-75650:
     - vpatch-2
   crowdsecurity-vpatch-cve-2026-7873:
     - vpatch-2

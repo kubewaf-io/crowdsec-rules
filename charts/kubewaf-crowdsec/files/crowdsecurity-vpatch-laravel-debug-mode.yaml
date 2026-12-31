@@ -5,8 +5,13 @@ metadata:
     crowdsec.kubewaf.io/classification: attack.T1190,attack.T1595,cve.CVE-2017-16894,cve.CVE-2019-17050,cve.CVE-2021-41714
     crowdsec.kubewaf.io/label: Laravel Debug Mode - Exposure
   labels:
+    crowdsec.kubewaf.io/attack-t1190: "true"
+    crowdsec.kubewaf.io/attack-t1595: "true"
     crowdsec.kubewaf.io/behavior: http_exploit
     crowdsec.kubewaf.io/confidence: "3"
+    crowdsec.kubewaf.io/cve-2017-16894: "true"
+    crowdsec.kubewaf.io/cve-2019-17050: "true"
+    crowdsec.kubewaf.io/cve-2021-41714: "true"
     crowdsec.kubewaf.io/service: http
     crowdsec.kubewaf.io/spoofable: "0"
     crowdsec.kubewaf.io/type: exploit

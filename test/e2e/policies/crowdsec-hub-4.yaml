@@ -8,13 +8,19 @@ spec:
   ruleRefs:
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
+    name: crowdsecurity-vpatch-cve-2026-34151
+  - group: waf.kubewaf.io
+    kind: CrowdSecCollection
+    name: crowdsecurity-vpatch-cve-2026-39813
+  - group: waf.kubewaf.io
+    kind: CrowdSecCollection
+    name: crowdsecurity-vpatch-cve-2026-41940
+  - group: waf.kubewaf.io
+    kind: CrowdSecCollection
     name: crowdsecurity-vpatch-cve-2026-46725
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
     name: crowdsecurity-vpatch-cve-2026-61511
-  - group: waf.kubewaf.io
-    kind: CrowdSecCollection
-    name: crowdsecurity-vpatch-cve-2026-75650
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
     name: crowdsecurity-vpatch-cve-2026-7873

@@ -5,6 +5,7 @@ metadata:
     crowdsec.kubewaf.io/label: Git Configuration - Exposure
   labels:
     crowdsec.kubewaf.io/attack: T1595
+    crowdsec.kubewaf.io/attack-t1595: "true"
     crowdsec.kubewaf.io/behavior: http_scan
     crowdsec.kubewaf.io/confidence: "3"
     crowdsec.kubewaf.io/service: http

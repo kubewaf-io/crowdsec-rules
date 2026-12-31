@@ -1,0 +1,49 @@
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: CrowdSecCollection
+metadata:
+  annotations:
+    crowdsec.kubewaf.io/classification: attack.T1552,attack.T1595
+    crowdsec.kubewaf.io/label: AI Assistant Credentials/Config Probing
+  labels:
+    crowdsec.kubewaf.io/attack-t1552: "true"
+    crowdsec.kubewaf.io/attack-t1595: "true"
+    crowdsec.kubewaf.io/behavior: http_scan
+    crowdsec.kubewaf.io/confidence: "2"
+    crowdsec.kubewaf.io/service: http
+    crowdsec.kubewaf.io/spoofable: "0"
+    crowdsec.kubewaf.io/type: scan
+  name: crowdsecurity-generic-ai-assistant-config-probe
+spec:
+  allowedNamespaces:
+    from: Same
+  appsec-rules:
+  - description: Detect requests for AI coding assistant credentials and MCP configuration
+      files at the web root
+    labels:
+      behavior: http:scan
+      classification:
+      - attack.T1595
+      - attack.T1552
+      confidence: 2
+      label: AI Assistant Credentials/Config Probing
+      references:
+      - https://isc.sans.edu/diary/33150
+      - https://github.com/ThreatDefence/agentic-attack-detections
+      service: http
+      spoofable: 0
+      type: scan
+    name: crowdsecurity/generic-ai-assistant-config-probe
+    rules:
+    - and:
+      - match:
+          type: regex
+          value: ^/(?:\.claude/(?:\.credentials|settings|settings\.local|mcp)\.json|\.config/claude/\.credentials\.json|\.mcp\.json|\.mcp/config\.json|\.cursor/mcp(?:_config)?\.json|\.vscode/mcp\.json)
+        transform:
+        - urldecode
+        - normalizepath
+        - lowercase
+        zones:
+        - URI
+  description: Detect requests for AI coding assistant credentials and MCP configuration
+    files at the web root
+  name: crowdsecurity/generic-ai-assistant-config-probe

@@ -5,6 +5,8 @@ metadata:
     crowdsec.kubewaf.io/classification: attack.T1190,attack.T1595
     crowdsec.kubewaf.io/label: FreeMarker - Server-Side Template Injection
   labels:
+    crowdsec.kubewaf.io/attack-t1190: "true"
+    crowdsec.kubewaf.io/attack-t1595: "true"
     crowdsec.kubewaf.io/behavior: http_exploit
     crowdsec.kubewaf.io/confidence: "2"
     crowdsec.kubewaf.io/service: http

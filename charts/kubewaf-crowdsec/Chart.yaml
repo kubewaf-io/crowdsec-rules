@@ -2,14 +2,14 @@ apiVersion: v2
 name: kubewaf-crowdsec
 description: CrowdSec hub AppSec rules as kubeWAF CrowdSecCollection and RuleSet resources.
 type: application
-version: 0.2.0
-appVersion: "0.2.0"
+version: 0.2.1
+appVersion: "0.2.1"
 annotations:
   artifacthub.io/license: Apache-2.0
   artifacthub.io/category: security
   kubewaf.io/min-version: "0.3.0-beta.3"
   kubewaf.io/requires-crd: crowdseccollections.waf.kubewaf.io
-  kubewaf.io/hub-commit: f94a27a76ee230cadce04a294a6f048fa0910b54
+  kubewaf.io/hub-commit: 130d70b59310e429ef5c5451a9f765431255720b
 home: https://github.com/kubewaf-io/crowdsec-rules
 keywords:
   - kubernetes
@@ -17,4 +17,4 @@ keywords:
   - crowdsec
 sources:
   - https://github.com/kubewaf-io/crowdsec-rules
-  - https://github.com/crowdsecurity/hub/tree/f94a27a76ee230cadce04a294a6f048fa0910b54/appsec-rules/crowdsecurity
+  - https://github.com/crowdsecurity/hub/tree/130d70b59310e429ef5c5451a9f765431255720b/appsec-rules/crowdsecurity

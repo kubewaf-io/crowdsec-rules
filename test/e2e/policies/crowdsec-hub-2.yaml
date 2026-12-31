@@ -8,6 +8,12 @@ spec:
   ruleRefs:
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
+    name: crowdsecurity-vpatch-cve-2023-28121
+  - group: waf.kubewaf.io
+    kind: CrowdSecCollection
+    name: crowdsecurity-vpatch-cve-2023-3169
+  - group: waf.kubewaf.io
+    kind: CrowdSecCollection
     name: crowdsecurity-vpatch-cve-2023-3197
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
@@ -180,12 +186,6 @@ spec:
   - group: waf.kubewaf.io
     kind: CrowdSecCollection
     name: crowdsecurity-vpatch-cve-2024-8963
-  - group: waf.kubewaf.io
-    kind: CrowdSecCollection
-    name: crowdsecurity-vpatch-cve-2024-9465
-  - group: waf.kubewaf.io
-    kind: CrowdSecCollection
-    name: crowdsecurity-vpatch-cve-2024-9474
 ---
 apiVersion: waf.kubewaf.io/v1alpha1
 kind: WAFPolicy

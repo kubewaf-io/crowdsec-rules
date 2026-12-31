@@ -24,25 +24,30 @@ moddir="$(go mod download -json "github.com/kubewaf-io/kubewaf@${CSC_CONVERT_VER
 data_dir="$moddir/internal/crowdsec/hubload/testdata/hub-data"
 [[ -d "$data_dir" ]] || die "kubewaf ${CSC_CONVERT_VERSION} has no hub-data testdata"
 
+# The module go.mod has a replace directive, so `go run module@version` refuses
+# it. Copy it out of the read-only cache and run it as the main module.
+# crowdsecgen also reads testdata next to its source. Point that copy at this
+# hub checkout. v0.3.0-beta.1 dropped hubload/emit.go and
+# test/e2e/.../crowdsecgen when the chart left kubeWAF. Put that probe writer
+# back on the copy.
+kw="$tmp/kubewaf"
+cp -a "$moddir/." "$kw/"
+chmod -R u+w "$kw"
+
 files="$ROOT/charts/kubewaf-crowdsec/files"
 mkdir -p "$files"
-go run "github.com/kubewaf-io/kubewaf/cmd/csc-convert@${CSC_CONVERT_VERSION}" \
-  --allowed-namespaces Same \
-  --output "$files" \
-  --data-dir "$data_dir" \
-  "$hub/appsec-rules/crowdsecurity"
+(
+  cd "$kw"
+  go run ./cmd/csc-convert \
+    --allowed-namespaces Same \
+    --output "$files" \
+    --data-dir "$data_dir" \
+    "$hub/appsec-rules/crowdsecurity"
+)
 
 if [[ -e "$files/crowdsecurity-crs.yaml" || -e "$files/crowdsecurity-crs-4-31.yaml" ]]; then
   die "CRS collections were written. csc-convert must run without --include-crs"
 fi
-
-# crowdsecgen reads testdata next to its source. Copy the module out of the
-# cache (those files are read-only) and point it at this hub checkout.
-# v0.3.0-beta.1 dropped hubload/emit.go and test/e2e/.../crowdsecgen when the
-# chart left kubeWAF. Put that probe writer back on the copy.
-kw="$tmp/kubewaf"
-cp -a "$moddir/." "$kw/"
-chmod -R u+w "$kw"
 cp "$ROOT/hack/crowdsecgen/emit.go" "$kw/internal/crowdsec/hubload/emit.go"
 mkdir -p "$kw/test/e2e/v1alpha1/crowdsecgen"
 cp "$ROOT/hack/crowdsecgen/main.go" "$kw/test/e2e/v1alpha1/crowdsecgen/main.go"

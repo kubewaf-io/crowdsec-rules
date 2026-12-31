@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Regenerate against the hub's latest main commit.
+# Regenerate against the latest commit on the hub's default branch.
+# crowdsecurity/hub uses master, not main. Resolve HEAD so a rename does not
+# break the updater again.
 # No generated change: exit 0 and write NO_CHANGE to .git/hub-update-status.
 # A change: bump the chart patch version, commit, write CHANGED and a PR body.
 set -euo pipefail
@@ -14,9 +16,12 @@ status_file="$ROOT/.git/hub-update-status"
 body_file="$ROOT/.git/hub-update-body.md"
 rm -f "$status_file" "$body_file"
 
-new="$(git ls-remote https://github.com/crowdsecurity/hub.git refs/heads/main | awk '{print $1}')"
-[[ "$new" =~ ^[0-9a-f]{40}$ ]] || die "could not resolve crowdsecurity/hub main"
-printf 'hub main %s (pinned %s)\n' "$new" "$HUB_SHA" >&2
+if ! remote="$(git ls-remote https://github.com/crowdsecurity/hub.git HEAD)"; then
+  die "could not list crowdsecurity/hub HEAD"
+fi
+new="$(printf '%s\n' "$remote" | awk 'NR==1 { print $1 }')"
+[[ "$new" =~ ^[0-9a-f]{40}$ ]] || die "could not resolve crowdsecurity/hub HEAD: ${remote:-<empty>}"
+printf 'hub %s (pinned %s)\n' "$new" "$HUB_SHA" >&2
 
 export HUB_SHA="$new"
 "$ROOT/hack/generate.sh"

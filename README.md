@@ -34,7 +34,7 @@ The hub commit is `kubewaf.io/hub-commit`.
 
 ## Updates
 
-`.github/workflows/hub-update.yml` runs every four hours (`cron: 0 */4 * * *`) and on `workflow_dispatch`. It resolves `crowdsecurity/hub` `main` and regenerates the chart. No generated change, no pull request. A change updates `versions.env`, bumps the chart patch version, and opens or updates one pull request on `auto/hub-update`. The body has the hub SHA and the added, removed, and changed rule files. Auto-merge is squash and waits on the `e2e` check. The updater force-with-lease pushes that branch so the open PR stays a single commit.
+`.github/workflows/hub-update.yml` runs every four hours (`cron: 0 */4 * * *`) and on `workflow_dispatch`. It resolves `crowdsecurity/hub` `HEAD` (the default branch; that repository uses `master`, not `main`) and regenerates the chart. No generated change, no pull request. A change updates `versions.env`, bumps the chart patch version, and opens or updates one pull request on `auto/hub-update`. The body has the hub SHA and the added, removed, and changed rule files. Auto-merge is squash and waits on the `e2e` check. The updater force-with-lease pushes that branch so the open PR stays a single commit.
 
 Push to `main` runs `.github/workflows/release.yml`. It pushes the OCI chart only when that version is not already in GHCR, at the tag `helm push` writes (`ghcr.io/kubewaf-io/charts/kubewaf-crowdsec:<version>`). An existing version is left as it is. A missing GitHub release is created. Merging a chart version bump publishes that version.
 
